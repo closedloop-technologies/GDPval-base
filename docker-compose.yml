@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  gdpval-base:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: gdpval-base-dev
+    volumes:
+      - .:/app
+      - gdpval-venv:/opt/venv
+    environment:
+      - PYTHONPATH=/app/src
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+  gdpval-base-prod:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: gdpval-base-prod
+    environment:
+      - PYTHONPATH=/app/src
+    ports:
+      - "8001:8000"
+
+volumes:
+  gdpval-venv:
