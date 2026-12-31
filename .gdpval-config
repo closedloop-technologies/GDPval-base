@@ -1,0 +1,20 @@
+# Configuration file for development environment setup
+[venv]
+path = ".venv"
+python_version = "3.11"
+
+[project]
+name = "gdpval-base"
+description = "Docker Images and analysis to partially replicate OpenAI's GDPval"
+
+[scripts]
+setup = "./scripts/setup.sh"
+test = "./scripts/dev.sh test"
+lint = "./scripts/dev.sh lint"
+format = "./scripts/dev.sh format"
+run = "./scripts/dev.sh run"
+
+[docker]
+image_name = "gdpval-base"
+dev_service = "gdpval-base"
+prod_service = "gdpval-base-prod"
